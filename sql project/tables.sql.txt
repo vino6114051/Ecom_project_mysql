@@ -1,0 +1,216 @@
+CREATE DATABASE mydb;
+USE mydb;
+CREATE TABLE admin1 (
+admin_id INT AUTO_INCREMENT PRIMARY KEY,
+admin_name VARCHAR(50),
+email VARCHAR(100),
+password VARCHAR(100)
+);
+
+
+
+INSERT INTO admin1 (admin_name, email, password) VALUES
+('Admin1','admin1@gmail.com','admin123'),
+('Admin2','admin2@gmail.com','admin123'),
+('Admin3','admin3@gmail.com','admin123'),
+('Admin4','admin4@gmail.com','admin123'),
+('Admin5','admin5@gmail.com','admin123');
+
+
+CREATE TABLE users2 (
+user_id INT AUTO_INCREMENT PRIMARY KEY,
+user_name VARCHAR(50),
+email VARCHAR(100),
+password VARCHAR(100)
+);
+
+
+INSERT INTO users2 (name, mail, password) VALUES
+('Rahul','rahul@gmail.com','12345'),
+('Priya','priya@gmail.com','12345'),
+('Arun','arun@gmail.com','12345'),
+('Sneha','sneha@gmail.com','12345'),
+('Karthik','karthik@gmail.com','12345');
+
+
+
+CREATE TABLE brands3 (
+brand_id INT AUTO_INCREMENT PRIMARY KEY,
+brand_name VARCHAR(50)
+);
+
+
+
+INSERT INTO brands3 (brand_name) VALUES
+('Samsung'),
+('Apple'),
+('OnePlus'),
+('Xiaomi'),
+('Realme');
+
+
+CREATE TABLE categories4 (
+category_id INT AUTO_INCREMENT PRIMARY KEY,
+category_name VARCHAR(50)
+);
+
+INSERT INTO categories4 (category_name) VALUES
+('Smartphone'),
+('Laptop'),
+('Tablet'),
+('Smartwatch'),
+('Accessories');
+
+
+
+CREATE TABLE Products5 (
+product_id INT AUTO_INCREMENT PRIMARY KEY,
+product_name VARCHAR(100),
+brand_id INT,
+category_id INT,
+price DECIMAL(10,2),
+ram VARCHAR(20),
+storage VARCHAR(20),
+stock INT,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY (brand_id) REFERENCES brands3(brand_id),
+FOREIGN KEY (category_id) REFERENCES categories4(category_id)
+);
+
+
+INSERT INTO Products5 
+(product_name, brand_id, category_id, price, ram, storage, stock)
+VALUES
+('Samsung Galaxy S23',1,1,75000,'8GB','256GB',10),
+('iPhone 14',2,1,90000,'6GB','128GB',8),
+('OnePlus 11',3,1,65000,'12GB','256GB',7),
+('Xiaomi Mi 13',4,1,50000,'8GB','128GB',12),
+('Realme GT',5,1,40000,'8GB','128GB',15);
+
+
+
+CREATE TABLE cart6 (
+cart_id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY (user_id) REFERENCES users2(user_id)
+);
+
+
+
+INSERT INTO cart6 (user_id, created_at) VALUES
+(1,NOW()),
+(2,NOW()),
+(3,NOW()),
+(4,NOW()),
+(5,NOW());
+
+
+CREATE TABLE cart_items7 (
+cart_item_id INT AUTO_INCREMENT PRIMARY KEY,
+cart_id INT,
+product_id INT,
+quantity INT,
+FOREIGN KEY (cart_id) REFERENCES cart6(cart_id),
+FOREIGN KEY (product_id) REFERENCES Products5(product_id)
+);
+
+
+INSERT INTO cart_items7 (cart_id, product_id, quantity) VALUES
+(1,1,1),
+(2,2,2),
+(3,3,1),
+(4,4,1),
+(5,5,3);
+
+CREATE TABLE orders8 (
+order_id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+order_date DATETIME,
+total_amount DECIMAL(10,2),
+status VARCHAR(50),
+FOREIGN KEY (user_id) REFERENCES users2(user_id)
+);
+
+
+INSERT INTO orders8 (user_id, order_date, total_amount, order_status) VALUES
+(1,NOW(),75000,'Delivered'),
+(2,NOW(),180000,'Processing'),
+(3,NOW(),65000,'Shipped'),
+(4,NOW(),50000,'Delivered'),
+(5,NOW(),120000,'Pending');
+
+
+
+
+CREATE TABLE order_items9 (
+order_item_id INT AUTO_INCREMENT PRIMARY KEY,
+order_id INT,
+product_id INT,
+quantity INT,
+price DECIMAL(10,2),
+FOREIGN KEY (order_id) REFERENCES orders8(order_id),
+FOREIGN KEY (product_id) REFERENCES Products5(product_id)
+);
+
+
+
+INSERT INTO order_items9 (order_id, product_id, quantity, price) VALUES
+(1,1,1,75000),
+(2,2,2,90000),
+(3,3,1,65000),
+(4,4,1,50000),
+(5,5,3,40000);
+
+
+CREATE TABLE payments10 (
+payment_id INT AUTO_INCREMENT PRIMARY KEY,
+order_id INT,
+payment_method VARCHAR(50),
+payment_status VARCHAR(50),
+payment_date DATETIME,
+FOREIGN KEY (order_id) REFERENCES orders8(order_id)
+);
+
+
+INSERT INTO payments10 (order_id, payment_method, payment_status, payment_date) VALUES
+(1,'Credit Card','Completed',NOW()),
+(2,'Debit Card','Completed',NOW()),
+(3,'UPI','Completed',NOW()),
+(4,'Net Banking','Completed',NOW()),
+(5,'Cash on Delivery','Pending',NOW());
+
+
+CREATE TABLE reviews11 (
+review_id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+product_id INT,
+rating INT,
+comment TEXT,
+review_date DATETIME,
+FOREIGN KEY (user_id) REFERENCES users2(user_id),
+FOREIGN KEY (product_id) REFERENCES Products5(product_id)
+);
+
+
+INSERT INTO reviews11 (user_id, product_id, rating, comment, review_date) VALUES
+(1,1,5,'Excellent phone',NOW()),
+(2,2,4,'Very good performance',NOW()),
+(3,3,5,'Amazing camera',NOW()),
+(4,4,4,'Good value',NOW()),
+(5,5,3,'Average battery',NOW());
+
+CREATE TABLE wishlist12 (
+wishlist_id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+product_id INT,
+FOREIGN KEY (user_id) REFERENCES users2(user_id),
+FOREIGN KEY (product_id) REFERENCES Products5(product_id)
+);
+
+INSERT INTO wishlist12 (user_id, product_id) VALUES
+(1,2),
+(2,3),
+(3,1),
+(4,5),
+(5,4);
